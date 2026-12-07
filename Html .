@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cine World</title>
+
+<style>
+body {
+  background: #101010;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+}
+
+header {
+  background: #e50914;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.auth-box {
+  background: #222;
+  width: 85%;
+  max-width: 350px;
+  margin: 60px auto;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+}
+
+button {
+  background: #e50914;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  margin: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #b20710;
+}
+
+#message {
+  color: #00ff90;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎬 CINE WORLD</header>
+
+<div class="auth-box">
+
+<h2>Welcome to Cine World</h2>
+
+<input type="email" id="email" placeholder="Enter Email">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<br>
+
+<button id="signupBtn">Sign Up</button>
+
+<button id="loginBtn">Login</button>
+
+<button id="logoutBtn">Logout</button>
+
+<p id="message"></p>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+// अपना Firebase Config यहाँ डालें
+
+const firebaseConfig = {
+apiKey: "YOUR_API_KEY",
+authDomain: "YOUR_AUTH_DOMAIN",
+projectId: "YOUR_PROJECT_ID",
+appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+
+document.getElementById("signupBtn").onclick = async () => {
+try {
+await createUserWithEmailAndPassword(
+auth,
+email.value,
+password.value
+);
+message.innerText = "Account Created Successfully!";
+}
+catch(error) {
+message.innerText = error.message;
+}
+};
+
+document.getElementById("loginBtn").onclick = async () => {
+try {
+await signInWithEmailAndPassword(
+auth,
+email.value,
+password.value
+);
+message.innerText = "Login Successful!";
+}
+catch(error) {
+message.innerText = error.message;
+}
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+try {
+await signOut(auth);
+message.innerText = "Logout Successful!";
+}
+catch(error) {
+message.innerText = error.message;
+}
+};
+
+onAuthStateChanged(auth, (user) => {
+if(user) {
+message.innerText = "Welcome: " + user.email;
+}
+});
+
+</script>
+
+</body>
+</html>
