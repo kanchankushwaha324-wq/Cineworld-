@@ -1,0 +1,12 @@
+<div id="auth-box">
+  <h2>Welcome to Cine World</h2>
+
+  <input type="email" id="email" placeholder="Enter Email">
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button onclick="signup()">Sign Up</button>
+  <button onclick="login()">Login</button>
+  <button onclick="logout()">Logout</button>
+
+  <p id="message"></p>
+</div>
