@@ -1,0 +1,51 @@
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.signup = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+    document.getElementById("message").innerText = "Signup Successful!";
+  } catch(error) {
+    document.getElementById("message").innerText = error.message;
+  }
+};
+
+window.login = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+    document.getElementById("message").innerText = "Login Successful!";
+  } catch(error) {
+    document.getElementById("message").innerText = error.message;
+  }
+};
+
+window.logout = async () => {
+  await signOut(auth);
+  document.getElementById("message").innerText = "Logout Successful!";
+};
+</script>
