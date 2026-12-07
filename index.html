@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>CineWorld — Movies for Everyone</title>
+<style>
+:root{--bg:#09090d;--panel:#14141c;--panel2:#1c1c27;--red:#e50914;--gold:#f5c451;--muted:#a5a5b3;--white:#fff}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid #242430}
+.nav{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:18px}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:white;white-space:nowrap}.logo span{color:var(--red)}
+nav{display:flex;gap:18px;margin-left:12px}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}
+.search{margin-left:auto;display:flex;align-items:center;background:#20202a;border:1px solid #333342;border-radius:22px;padding:8px 12px;min-width:160px}
+.search input{width:100%;background:transparent;border:0;outline:0;color:white;font-size:14px}
+.hero{min-height:390px;display:flex;align-items:end;background:linear-gradient(90deg,rgba(5,5,8,.97),rgba(5,5,8,.68) 48%,rgba(5,5,8,.12)),linear-gradient(0deg,#09090d,transparent 55%),radial-gradient(circle at 75% 25%,#79202c,#251528 35%,#11111a 72%);padding:54px max(22px,calc((100% - 1120px)/2))}
+.hero-inner{max-width:570px}.tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,68px);line-height:.98;margin:14px 0}.hero p{color:#d1d1d8;line-height:1.6;max-width:520px}
+.btn{border:0;border-radius:6px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:8px 8px 0 0}.primary{background:var(--red);color:white}.secondary{background:#33333f;color:white}
+main{max-width:1180px;margin:auto;padding:24px 18px 60px}.notice{border:1px solid #514323;background:#211d12;color:#f4dfaa;padding:12px 14px;border-radius:8px;font-size:13px;line-height:1.5;margin:4px 0 28px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:28px 0 14px}.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.chip{white-space:nowrap;background:#20202a;color:#ddd;border:1px solid #343442;border-radius:20px;padding:8px 14px;cursor:pointer}.chip.active{background:var(--red);border-color:var(--red);color:white}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid #242430;border-radius:9px;overflow:hidden;cursor:pointer;transition:.2s;min-width:0}.card:hover{transform:translateY(-4px);border-color:#555}
+.poster{height:210px;display:flex;align-items:end;padding:12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 65%),var(--poster);background-size:cover;background-position:center}
+.poster b{font-size:18px;text-shadow:0 2px 5px #000}.card-info{padding:10px 11px}.card-info strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted);margin-top:5px}.card-actions{display:flex;gap:6px;padding:0 10px 11px}.tiny{flex:1;padding:7px 5px;border-radius:5px;border:1px solid #383845;background:#22222d;color:#eee;font-size:11px;cursor:pointer}
+.empty{color:var(--muted);padding:28px;text-align:center;grid-column:1/-1}
+footer{border-top:1px solid #242430;color:var(--muted);text-align:center;padding:24px 15px;font-size:12px;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{max-width:560px;width:100%;background:#171720;border:1px solid #393945;border-radius:12px;overflow:hidden}.modal-top{height:180px;background:linear-gradient(0deg,#171720,transparent),var(--poster);background-size:cover;background-position:center}.modal-body{padding:18px}.modal-body p{color:#c5c5cf;line-height:1.6}.close{float:right;background:#30303b;color:white;border:0;border-radius:50%;width:32px;height:32px;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.poster{height:190px}nav{gap:10px}}
+@media(max-width:560px){.nav{flex-wrap:wrap;gap:10px}.logo{font-size:23px}nav{order:3;width:100%;margin:0;justify-content:space-between}.search{min-width:120px}.hero{min-height:340px;padding:38px 20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:185px}.section-head h2{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">CINE<span>WORLD</span></div>
+  <nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#watchlist">My List</a></nav>
+  <label class="search">⌕ <input id="search" placeholder="Search movies..." aria-label="Search movies"></label>
+</div></header>
+<section class="hero" id="home"><div class="hero-inner">
+  <div class="tag">Your movie destination</div>
+  <h1>Stories worth<br>watching.</h1>
+  <p>Discover films, explore new worlds, and keep your favourites in one place. CineWorld is your home for movies.</p>
+  <button class="btn primary" onclick="document.getElementById('movies').scrollIntoView()">Explore Movies</button>
+  <button class="btn secondary" onclick="showInfo()">How it works</button>
+</div></section>
+<main>
+  <div class="notice"><b>Demo website:</b> यह शुरुआती डिजाइन है। इसमें दिखाए गए पोस्टर/टाइटल नमूना हैं; अभी कोई फिल्म स्ट्रीम नहीं होती। असली फिल्में जोड़ने के लिए वैध स्ट्रीमिंग लिंक या लाइसेंस प्राप्त वीडियो चाहिए।</div>
+  <div class="section-head" id="movies"><h2>Explore Movies</h2><small id="count"></small></div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-cat="All">All</button><button class="chip" data-cat="Bollywood">Bollywood</button><button class="chip" data-cat="South">South</button><button class="chip" data-cat="Hollywood">Hollywood</button><button class="chip" data-cat="Documentary">Documentary</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="section-head" id="series"><h2>Web Series</h2><small>Coming soon</small></div>
+  <div class="notice">वेब सीरीज़ सेक्शन तैयार है। लाइसेंस प्राप्त सीरीज़ के लिंक मिलने पर यहाँ जोड़े जा सकते हैं।</div>
+  <div class="section-head" id="watchlist"><h2>My Watchlist ❤️</h2><small>Saved on this device</small></div>
+  <div class="grid" id="saved"></div>
+</main>
+<footer>© 2026 CineWorld · Made for movie lovers<br>Only stream or share content you own or are authorized to distribute.</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><div class="modal-top" id="modalPoster"></div><div class="modal-body"><button class="close" onclick="closeModal()">✕</button><div class="tag" id="modalCat"></div><h2 id="modalTitle"></h2><p id="modalDesc"></p><button class="btn primary" onclick="alert('इस डेमो में वीडियो उपलब्ध नहीं है। वैध वीडियो लिंक जोड़ने पर यहाँ प्ले होगा।')">▶ Watch</button><button class="btn secondary" id="saveBtn">♡ Add to My List</button></div></div></div>
+<script>
+const movies=[
+ {id:1,title:"The Last Horizon",cat:"Hollywood",year:2024,kind:"Adventure",desc:"A sample adventure title for the CineWorld demo.",poster:"linear-gradient(135deg,#142d4e,#8c4a51 55%,#e5a65b)"},
+ {id:2,title:"City of Dreams",cat:"Bollywood",year:2023,kind:"Drama",desc:"A sample drama title about ambition, friendship and new beginnings.",poster:"linear-gradient(135deg,#4c142a,#d66a42 55%,#f2c36b)"},
+ {id:3,title:"The Hidden Temple",cat:"South",year:2022,kind:"Action",desc:"A sample action-adventure title for this website preview.",poster:"linear-gradient(135deg,#0e3532,#267e76 55%,#d6a34b)"},
+ {id:4,title:"Ocean of Stars",cat:"Hollywood",year:2025,kind:"Sci-Fi",desc:"A sample science-fiction story set beyond the stars.",poster:"linear-gradient(135deg,#111b4c,#5a4c9c 55%,#d47c9d)"},
+ {id:5,title:"Dil Se Dobara",cat:"Bollywood",year:2021,kind:"Romance",desc:"A sample romantic title about second chances.",poster:"linear-gradient(135deg,#581b36,#c34d70 55%,#f2b879)"},
+ {id:6,title:"The Great Wild",cat:"Documentary",year:2024,kind:"Nature",desc:"A sample nature documentary listing. Add an authorized film link to enable viewing.",poster:"linear-gradient(135deg,#123b2d,#6b934d 55%,#d5b76c)"},
+ {id:7,title:"Veer: The Beginning",cat:"South",year:2023,kind:"Action",desc:"A sample action title for the South cinema category.",poster:"linear-gradient(135deg,#3b1b13,#a64b27 55%,#e5b45d)"},
+ {id:8,title:"Midnight Mystery",cat:"Hollywood",year:2022,kind:"Thriller",desc:"A sample mystery thriller listing.",poster:"linear-gradient(135deg,#10131d,#3c4659 55%,#a65a54)"},
+ {id:9,title:"Safar",cat:"Bollywood",year:2025,kind:"Drama",desc:"A sample Hindi drama about a journey and family.",poster:"linear-gradient(135deg,#243c62,#5794a5 55%,#d9c18b)"},
+ {id:10,title:"Ancient Kingdom",cat:"South",year:2024,kind:"Historical",desc:"A sample historical epic listing.",poster:"linear-gradient(135deg,#342117,#94612c 55%,#e2c078)"}
+];
+let category="All", query="";
+function savedIds(){try{return JSON.parse(localStorage.getItem("cw_saved")||"[]")}catch(e){return []}}
+function saveIds(ids){localStorage.setItem("cw_saved",JSON.stringify(ids))}
+function card(m){return `<article class="card" onclick="openMovie(${m.id})"><div class="poster" style="--poster:${m.poster}"><b>${m.title}</b></div><div class="card-info"><strong>${m.title}</strong><div class="meta">${m.cat} · ${m.year} · ${m.kind}</div></div><div class="card-actions"><button class="tiny" onclick="event.stopPropagation();openMovie(${m.id})">Details</button><button class="tiny" onclick="event.stopPropagation();toggleSave(${m.id})">♡ Save</button></div></article>`}
+function render(){
+ const filtered=movies.filter(m=>(category==="All"||m.cat===category)&&(m.title.toLowerCase().includes(query)||m.cat.toLowerCase().includes(query)));
+ document.getElementById("grid").innerHTML=filtered.length?filtered.map(card).join(""):'<div class="empty">No movies found. Try another search.</div>';
+ document.getElementById("count").textContent=filtered.length+" titles";
+ const saved=movies.filter(m=>savedIds().includes(m.id));
+ document.getElementById("saved").innerHTML=saved.length?saved.map(card).join(""):'<div class="empty">Your watchlist is empty. Save a movie to see it here.</div>';
+}
+function toggleSave(id){let s=savedIds();s=s.includes(id)?s.filter(x=>x!==id):[...s,id];saveIds(s);render()}
+function openMovie(id){let m=movies.find(x=>x.id===id);document.getElementById("modalPoster").style.setProperty("--poster",m.poster);document.getElementById("modalCat").textContent=m.cat+" · "+m.year+" · "+m.kind;document.getElementById("modalTitle").textContent=m.title;document.getElementById("modalDesc").textContent=m.desc;document.getElementById("saveBtn").textContent=savedIds().includes(id)?"♥ Remove from My List":"♡ Add to My List";document.getElementById("saveBtn").onclick=()=>{toggleSave(id);document.getElementById("saveBtn").textContent=savedIds().includes(id)?"♥ Remove from My List":"♡ Add to My List"};document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function showInfo(){alert("CineWorld एक शुरुआती मूवी कैटलॉग डेमो है। असली वीडियो चलाने के लिए आपके पास वीडियो के अधिकार या अनुमति वाला स्ट्रीमिंग URL होना चाहिए।")}
+document.getElementById("search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();render()});
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelector(".chip.active").classList.remove("active");b.classList.add("active");category=b.dataset.cat;render()}));
+render();
+</script>
+</body></html>
