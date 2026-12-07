@@ -1,0 +1,67 @@
+</body>
+!-- Login & Signup -->
+<div id="auth-box">
+  <h2>Cine World Account</h2>
+
+  <input type="email" id="email" placeholder="Enter Email">
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button onclick="signup()">Sign Up</button>
+  <button onclick="login()">Login</button>
+  <button onclick="logout()">Logout</button>
+
+  <p id="message"></p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+// अपना Firebase Configuration यहाँ डालें
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.signup = async function() {
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+    document.getElementById("message").innerText = "Account Created!";
+  } catch(e) {
+    document.getElementById("message").innerText = e.message;
+  }
+};
+
+window.login = async function() {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value,
+      document.getElementById("password").value
+    );
+    document.getElementById("message").innerText = "Login Successful!";
+  } catch(e) {
+    document.getElementById("message").innerText = e.message;
+  }
+};
+
+window.logout = async function() {
+  await signOut(auth);
+  document.getElementById("message").innerText = "Logged Out!";
+};
+</script>
