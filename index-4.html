@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>Cine World — Discover Movies & Shows</title>
+<style>
+:root{--bg:#090b12;--panel:#121622;--panel2:#191f2d;--text:#f7f7fb;--muted:#a6adbd;--accent:#e50914;--line:#292f3d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:20;background:rgba(9,11,18,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:24px}
+.logo{font-weight:900;font-size:25px;letter-spacing:-1px;color:#fff;white-space:nowrap}.logo span{color:var(--accent)}
+nav{display:flex;gap:17px;align-items:center;flex:1}nav button,.watch-nav{border:0;background:none;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}nav button:hover,nav button.active,.watch-nav:hover{color:#fff}
+.search{display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:22px;padding:0 13px;max-width:260px;width:100%}.search input{width:100%;padding:11px 7px;background:transparent;border:0;outline:0;color:#fff;font-size:14px}.search span{color:var(--muted)}
+.hero{min-height:440px;display:flex;align-items:end;background:linear-gradient(90deg,rgba(9,11,18,.98) 0%,rgba(9,11,18,.78) 48%,rgba(9,11,18,.1) 100%),linear-gradient(0deg,#090b12 0%,transparent 45%),url('https://image.tmdb.org/t/p/original/8b8R8lZ5q8B7m6k6f6k6f6k6f6k.jpg') center/cover}
+.hero-inner{max-width:1200px;width:100%;margin:0 auto;padding:65px 22px 55px}.eyebrow{color:#ff6870;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;margin:14px 0;max-width:600px}.hero p{color:#c4c9d4;line-height:1.6;max-width:520px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:7px;padding:12px 19px;font-weight:800;cursor:pointer}.btn-primary{background:var(--accent);color:white}.btn-secondary{background:#ffffff20;color:white;border:1px solid #ffffff30}.btn:hover{filter:brightness(1.13)}
+main{max-width:1200px;margin:auto;padding:25px 22px 60px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 16px}.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:9px;overflow:auto;padding-bottom:7px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 15px;border-radius:20px;cursor:pointer}.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:white}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.card{min-width:0;cursor:pointer}.poster-wrap{position:relative;overflow:hidden;border-radius:10px;background:var(--panel2);aspect-ratio:2/3}.poster-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.card:hover img{transform:scale(1.05)}.rating{position:absolute;top:9px;left:9px;background:#090b12d9;border-radius:5px;padding:5px 7px;font-size:12px;font-weight:800}.card-title{font-weight:800;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{font-size:12px;color:var(--muted)}.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border-radius:12px;grid-column:1/-1}
+footer{border-top:1px solid var(--line);padding:25px 22px;color:var(--muted);text-align:center;font-size:13px;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;z-index:40;background:#000c;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-box{max-width:760px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;max-height:90vh;overflow-y:auto}.modal-top{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:22px}.modal-top img{width:100%;border-radius:9px}.modal-info h2{margin:4px 0 10px;font-size:28px}.modal-info p{color:#c2c8d4;line-height:1.6}.modal-info .meta{margin-bottom:12px}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.close{float:right;margin:12px 14px 0 0;background:#ffffff18;border:0;color:white;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:19px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}nav{gap:10px}}
+@media(max-width:650px){.nav{flex-wrap:wrap;gap:12px;padding:13px 15px}.logo{font-size:22px}nav{order:3;width:100%;overflow:auto;padding:5px 0}.search{margin-left:auto;max-width:190px}.hero{min-height:390px}.hero-inner{padding:45px 18px}.hero p{font-size:14px}main{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.section-head h2{font-size:19px}.modal-top{grid-template-columns:105px 1fr;gap:14px;padding:14px}.modal-info h2{font-size:21px}.modal-info p{font-size:13px}.btn{padding:10px 13px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <div class="logo">CINE<span>WORLD</span></div>
+  <nav aria-label="Main navigation">
+   <button class="active" data-filter="All">Home</button>
+   <button data-filter="Bollywood">Bollywood</button>
+   <button data-filter="Hollywood">Hollywood</button>
+   <button data-filter="South">South</button>
+   <button data-filter="Web Series">Web Series</button>
+  </nav>
+  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search titles..." aria-label="Search movies"></label>
+  <button class="watch-nav" id="watchlistBtn">♡ Watchlist</button>
+ </div>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">Your next story starts here</div>
+  <h1>Discover your<br>next favourite.</h1>
+  <p>Explore popular movies and series, find something new, and save your favourites in one place.</p>
+  <div class="actions"><button class="btn btn-primary" id="exploreBtn">Explore titles</button><button class="btn btn-secondary" id="heroWatch">♡ My Watchlist</button></div>
+ </div>
+</section>
+<main id="catalog">
+ <div class="section-head"><h2 id="listTitle">Popular on Cine World</h2><small id="count"></small></div>
+ <div class="filters" id="filters">
+  <button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Bollywood">Bollywood</button><button class="chip" data-filter="Hollywood">Hollywood</button><button class="chip" data-filter="South">South</button><button class="chip" data-filter="Web Series">Web Series</button>
+ </div>
+ <div class="grid" id="movieGrid"></div>
+</main>
+<footer>
+ <strong>CINEWORLD</strong> — Discover movies and series.<br>
+ This is an entertainment discovery demo. It does not host or distribute films. Use official, licensed services to watch titles.
+</footer>
+<div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-label="Title details">
+ <div class="modal-box"><button class="close" id="closeModal" aria-label="Close">×</button><div class="modal-top" id="modalContent"></div></div>
+</div>
+<script>
+const movies = [
+ {id:1,title:"Jawan",year:2023,genre:"Action • Thriller",category:"Bollywood",rating:"7.0",poster:"https://image.tmdb.org/t/p/w500/jF1K3l4Z6Y4dQ8W7k8m1n5p2x9A.jpg",desc:"A high-energy action thriller about a man driven by a personal mission to correct the wrongs in society."},
+ {id:2,title:"Dangal",year:2016,genre:"Drama • Sport",category:"Bollywood",rating:"8.3",poster:"https://image.tmdb.org/t/p/w500/3hV6h5f5k5g5d5f5g5h5j5k5l5m.jpg",desc:"A former wrestler trains his daughters to become world-class wrestlers."},
+ {id:3,title:"3 Idiots",year:2009,genre:"Comedy • Drama",category:"Bollywood",rating:"8.4",poster:"https://image.tmdb.org/t/p/w500/66A9MqXOyVFCssolKos2hVhZ0K4.jpg",desc:"Three engineering students navigate friendship, pressure and the meaning of success."},
+ {id:4,title:"Pathaan",year:2023,genre:"Action • Spy",category:"Bollywood",rating:"5.8",poster:"https://image.tmdb.org/t/p/w500/arf00BkwvXo0CFKbaD9b6qjVx8a.jpg",desc:"An exiled field agent returns to stop a dangerous threat."},
+ {id:5,title:"The Dark Knight",year:2008,genre:"Action • Crime",category:"Hollywood",rating:"9.0",poster:"https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",desc:"Batman faces a criminal mastermind who plunges Gotham into chaos."},
+ {id:6,title:"Interstellar",year:2014,genre:"Sci-Fi • Adventure",category:"Hollywood",rating:"8.7",poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6M0b2x4t.jpg",desc:"A team travels beyond this galaxy to discover whether mankind has a future among the stars."},
+ {id:7,title:"Inception",year:2010,genre:"Sci-Fi • Thriller",category:"Hollywood",rating:"8.8",poster:"https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",desc:"A skilled thief enters people's dreams to steal secrets and attempt an impossible task."},
+ {id:8,title:"Spider-Man: No Way Home",year:2021,genre:"Action • Adventure",category:"Hollywood",rating:"8.2",poster:"https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg",desc:"Peter Parker faces the consequences of his identity being revealed."},
+ {id:9,title:"RRR",year:2022,genre:"Action • Drama",category:"South",rating:"7.8",poster:"https://image.tmdb.org/t/p/w500/nEufeZlyAOLqO2brrs0yeF1lgOO.jpg",desc:"A fictional story of two legendary revolutionaries and their journey away from home."},
+ {id:10,title:"Baahubali 2",year:2017,genre:"Action • Fantasy",category:"South",rating:"8.2",poster:"https://image.tmdb.org/t/p/w500/21sC2assImQIYCYbq4c2DHzwq1k.jpg",desc:"A warrior uncovers the truth behind his family's past and a kingdom's fate."},
+ {id:11,title:"Vikram",year:2022,genre:"Action • Thriller",category:"South",rating:"8.3",poster:"https://image.tmdb.org/t/p/w500/6c1J4M7f8n7g5d3s2a1b0c9d8e7.jpg",desc:"A covert investigation uncovers a much larger criminal network."},
+ {id:12,title:"The Family Man",year:2019,genre:"Action • Drama",category:"Web Series",rating:"8.7",poster:"https://image.tmdb.org/t/p/w500/6xKCYgH16UuwEGAyroLU6p8HLIn.jpg",desc:"A middle-class man secretly works as an intelligence officer while balancing family life."},
+ {id:13,title:"Wednesday",year:2022,genre:"Mystery • Comedy",category:"Web Series",rating:"8.0",poster:"https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg",desc:"A clever teenager investigates strange mysteries at her new school."},
+ {id:14,title:"Stranger Things",year:2016,genre:"Sci-Fi • Horror",category:"Web Series",rating:"8.7",poster:"https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfSEv7lKf4wG.jpg",desc:"A group of friends encounter supernatural mysteries in their small town."},
+ {id:15,title:"Drishyam",year:2015,genre:"Crime • Thriller",category:"Bollywood",rating:"8.2",poster:"https://image.tmdb.org/t/p/w500/3W0v956XxSG5xgm7LB6qu8ExYJ2.jpg",desc:"A family man goes to extraordinary lengths to protect his family."}
+];
+let activeFilter="All",watchOnly=false;
+const grid=document.getElementById("movieGrid"),search=document.getElementById("search");
+const saved=()=>JSON.parse(localStorage.getItem("cineworld-watchlist")||"[]");
+function render(){
+ const q=search.value.trim().toLowerCase();
+ let list=movies.filter(m=>(activeFilter==="All"||m.category===activeFilter)&&(!watchOnly||saved().includes(m.id))&&(!q||(m.title+" "+m.genre+" "+m.category).toLowerCase().includes(q)));
+ document.getElementById("listTitle").textContent=watchOnly?"My Watchlist":q?"Search results":activeFilter==="All"?"Popular on Cine World":activeFilter+" Movies & Shows";
+ document.getElementById("count").textContent=list.length+" titles";
+ grid.innerHTML=list.length?list.map(m=>`<article class="card" data-id="${m.id}"><div class="poster-wrap"><img src="${m.poster}" alt="${m.title} poster" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#30384d,#111522)';this.parentElement.insertAdjacentHTML('beforeend','<div style=&quot;display:grid;place-items:center;height:100%;padding:12px;text-align:center;font-weight:800&quot;>${m.title}</div>')"><span class="rating">★ ${m.rating}</span></div><div class="card-title">${m.title}</div><div class="meta">${m.year} • ${m.category}</div></article>`).join(""):`<div class="empty">No titles found. Try another search or category.</div>`;
+ grid.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>openDetails(+c.dataset.id)));
+}
+function setFilter(f){activeFilter=f;watchOnly=false;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render();}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
+search.addEventListener("input",render);
+function showWatchlist(){watchOnly=true;activeFilter="All";document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter==="All"));render();document.getElementById("catalog").scrollIntoView({behavior:"smooth"});}
+document.getElementById("watchlistBtn").onclick=showWatchlist;document.getElementById("heroWatch").onclick=showWatchlist;
+document.getElementById("exploreBtn").onclick=()=>document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+function openDetails(id){
+ const m=movies.find(x=>x.id===id),isSaved=saved().includes(id);
+ document.getElementById("modalContent").innerHTML=`<img src="${m.poster}" alt="${m.title} poster" onerror="this.style.display='none'"><div class="modal-info"><div class="eyebrow">${m.category}</div><h2>${m.title}</h2><div class="meta">${m.year} &nbsp; • &nbsp; ${m.genre} &nbsp; • &nbsp; ★ ${m.rating}</div><p>${m.desc}</p><div class="modal-actions"><button class="btn btn-primary" id="trailerBtn">▶ Find trailer</button><button class="btn btn-secondary" id="saveBtn">${isSaved?"♥ Saved to Watchlist":"♡ Add to Watchlist"}</button></div><p class="meta" style="margin-top:15px">Cine World provides discovery information only. Watch through an official licensed service.</p></div>`;
+ document.getElementById("detailsModal").classList.add("show");
+ document.getElementById("trailerBtn").onclick=()=>window.open("https://www.youtube.com/results?search_query="+encodeURIComponent(m.title+" official trailer"),"_blank","noopener");
+ document.getElementById("saveBtn").onclick=()=>{let a=saved();a=isSaved?a.filter(x=>x!==id):[...a,id];localStorage.setItem("cineworld-watchlist",JSON.stringify(a));openDetails(id);render();};
+}
+document.getElementById("closeModal").onclick=()=>document.getElementById("detailsModal").classList.remove("show");
+document.getElementById("detailsModal").addEventListener("click",e=>{if(e.target.id==="detailsModal")e.currentTarget.classList.remove("show")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("detailsModal").classList.remove("show")});
+render();
+</script>
+</body>
+</html>
